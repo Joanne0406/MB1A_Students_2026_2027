@@ -167,5 +167,33 @@ write_csv(autumn_data, "output/birds_autumn.csv")
 ```
 
 
+Part 3: 
+
+Checks: 
+
+```{r}
+gt(spring_data)
+library(ggplot2)
+
+```
+
+Exercise 1 and 2: Add axes and points
+
+```{r}
+
+ggplot(spring_data, aes(
+  x = Longitude,
+  y = Latitude)) +geom_point()
+
+ggplot(
+  spring_data,
+  aes(x = Longitude, y = Latitude)
+) +
+  geom_point() +
+  annotation_borders(linewidth = 0.2) +
+  coord_quickmap()
+
+```
+
 
 
