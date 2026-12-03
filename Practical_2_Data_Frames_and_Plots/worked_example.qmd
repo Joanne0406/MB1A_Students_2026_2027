@@ -187,13 +187,36 @@ ggplot(spring_data, aes(
 
 ggplot(
   spring_data,
-  aes(x = Longitude, y = Latitude)
+  aes(x = Longitude, y = Latitude, colour = Site, shape = Location_Type)
 ) +
-  geom_point() +
+  geom_point(size = 2) +
   annotation_borders(linewidth = 0.2) +
-  coord_quickmap()
+  coord_quickmap(xlim = c(min_lon - 2, max_lon + 2),
+                 ylim = c(min_lat - 2, max_lat + 2)) +
+  geom_path(aes(group = Site))
 
 ```
 
 
+Exercise 3: Calculating axis limits
+
+```{r}
+
+min_lon <- spring_data |> pull(Longitude) |> min()
+
+print(min_lon)
+
+max_lon <- spring_data |> pull(Longitude) |> max()
+
+print(max_lon)
+
+min_lat <- spring_data |> pull(Latitude) |> min()
+
+print(min_lat)
+
+max_lat <- spring_data |> pull(Latitude) |> max()
+
+print(max_lat)
+
+```
 
